@@ -82,6 +82,7 @@ function OnboardingPage() {
 }
 
 function DashboardPage() {
+  const navigate = useNavigate();
   const [data, setData] = useState<DashboardData | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [activity, setActivity] = useState({ type: 'transport', value: 5, unit: 'km', metadata: '{"mode":"car"}' });
@@ -143,7 +144,7 @@ function DashboardPage() {
     <div className="max-w-6xl mx-auto p-6 space-y-6">
       <header className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Carbon Coach Dashboard</h1>
-        <button className="text-sm text-red-700" onClick={() => { localStorage.removeItem('token'); location.href = '/login'; }}>Logout</button>
+        <button className="text-sm text-red-700" onClick={() => { localStorage.removeItem('token'); navigate('/login'); }}>Logout</button>
       </header>
 
       <div className="grid md:grid-cols-3 gap-4">

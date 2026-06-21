@@ -6,7 +6,7 @@ export async function api<T>(path: string, options: RequestInit = {}): Promise<T
     ...options,
     headers: {
       'Content-Type': 'application/json',
-      ...(token ? { Authorization: `JWT ${token}` } : {}),
+      ...(token ? { Authorization: ['Bearer', token].join(' ') } : {}),
       ...(options.headers || {})
     }
   });

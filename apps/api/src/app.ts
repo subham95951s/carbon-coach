@@ -9,6 +9,7 @@ import { insightsRouter } from './routes/insights';
 import { recommendationsRouter } from './routes/recommendations';
 import { goalsRouter } from './routes/goals';
 import { errorHandler } from './middleware/error';
+import { apiLimiter, authLimiter } from './middleware/rateLimit';
 
 export const app = express();
 
@@ -19,7 +20,8 @@ app.get('/health', (_req, res) => {
   res.json({ ok: true });
 });
 
-app.use('/auth', authRouter);
+app.use('/auth', authLimiter, authRouter);
+app.use(apiLimiter);
 app.use('/users', usersRouter);
 app.use('/baseline', baselineRouter);
 app.use('/activities', activitiesRouter);

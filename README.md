@@ -41,6 +41,7 @@ cp apps/web/.env.example apps/web/.env
 ### Option A: Docker Compose (single command)
 
 ```bash
+cp .env.example .env
 docker compose up --build
 ```
 

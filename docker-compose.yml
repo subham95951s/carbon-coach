@@ -19,7 +19,7 @@ services:
     environment:
       PORT: 4000
       DATABASE_URL: ${DATABASE_URL}
-      JWT_SECRET: change-me-in-production
+      JWT_SECRET: ${JWT_SECRET}
       JWT_EXPIRES_IN: 7d
       CORS_ORIGIN: http://localhost:5173
     ports:
