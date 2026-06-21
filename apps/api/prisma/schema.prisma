@@ -1,0 +1,119 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ActivityType {
+  transport
+  food
+  home
+  shopping
+}
+
+model User {
+  id            String               @id @default(cuid())
+  email         String               @unique
+  passwordHash  String
+  createdAt     DateTime             @default(now())
+  updatedAt     DateTime             @updatedAt
+  profile       Profile?
+  baseline      BaselineAssessment?
+  activities    ActivityLog[]
+  goals         Goal[]
+  summaries     WeeklySummary[]
+  recommendations Recommendation[]
+}
+
+model Profile {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  displayName  String?
+  region       String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model BaselineAssessment {
+  id                String   @id @default(cuid())
+  userId             String   @unique
+  region             String
+  commuteMode        String
+  commuteDistanceKm  Float
+  commuteDaysPerWeek Int
+  dietPattern        String
+  homeEnergyProfile  String
+  flightsPerYear     Int
+  shoppingFrequency  String
+  monthlyKgCo2e      Float
+  transportKgCo2e    Float
+  foodKgCo2e         Float
+  homeKgCo2e         Float
+  flightsKgCo2e      Float
+  shoppingKgCo2e     Float
+  assumptions        String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model EmissionFactor {
+  id          String   @id @default(cuid())
+  region      String
+  category    String
+  key         String
+  unit        String
+  factor      Float
+  version     Int
+  assumptions String
+  createdAt   DateTime @default(now())
+
+  @@unique([region, category, key, version])
+}
+
+model ActivityLog {
+  id          String      @id @default(cuid())
+  userId      String
+  type        ActivityType
+  value       Float
+  unit        String
+  metadata    Json
+  occurredAt  DateTime
+  createdAt   DateTime    @default(now())
+  user        User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Recommendation {
+  id                String   @id @default(cuid())
+  userId             String
+  actionKey          String
+  score              Float
+  estimatedMonthlySavings Float
+  explanation        String
+  createdAt          DateTime @default(now())
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Goal {
+  id                 String   @id @default(cuid())
+  userId             String
+  targetMonthlyKgCo2e Float
+  active             Boolean @default(true)
+  createdAt          DateTime @default(now())
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model WeeklySummary {
+  id              String   @id @default(cuid())
+  userId          String
+  weekStart       DateTime
+  weekEnd         DateTime
+  text            String
+  estimatedSavedKgCo2e Float
+  createdAt       DateTime @default(now())
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
